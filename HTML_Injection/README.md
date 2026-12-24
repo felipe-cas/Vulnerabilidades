@@ -4,7 +4,7 @@
 
 Vulnerabilidade que permite a injeção de código HTML arbitrário em paginas web, servindo de porta para multiplos ataques, incluindo XSS, phising e defacement.
 
-Ocorre quando a entrada do usuario que não foi devidamente sanitizada, é posteriormente refletida e renderizada na pagina.
+Ocorre quando a entrada do usuário que não foi devidamente sanitizada, é posteriormente refletida e renderizada na pagina.
 
 Diferente do XSS, seu foco é manipular a estrutura HTML com intuito de enganar usuarios, redirecionar trafego ou servir de vetor inicial para outros ataques.
 
@@ -56,3 +56,29 @@ Segue alguns exemplos a explorar:
 - Mensagem de erro
 - Upload de arquivos
 - Templates de email
+
+
+<div align="center">
+  <h2>Laboratório 1</h2>
+</div>
+<div align="center">
+  <img src="./lab01/imagens/lab_vuln1_deslogado.png" height=500 width=400>
+  <img src="./lab01/imagens/lab_vuln1_logado.png" height=500 width=400>
+  <br><br>
+</div>
+
+Este é um mini laboratório vulnerável, epecificamente de DOM-Based HTML Injection. Em seu código, o nome de usuário é pego do campo de entrada na tela de login e refletido na página pós-login.
+
+No código da página, temos um JavaScript que faz a incorporação HTML não sanitizada através da função innerHTML:
+```javascript
+var secundario = document.createElement("div");
+secundario.classList.add("formulario");
+
+secundario.innerHTML = `
+  <h2>Seja bem vindo!</h2>
+	<p>Voce esta logado como usuario:</p>
+	<p>${document.querySelector("#_user").value}</p>
+	`;
+
+principal.appendChild(secundario);
+```
