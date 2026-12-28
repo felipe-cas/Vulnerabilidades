@@ -59,6 +59,29 @@ Segue alguns exemplos a explorar:
 
 
 <div align="center">
+	<br>
+	<h2>Métodos de mitigiação</h2>
+	<br>
+</div>
+
+
+Podemos mitigar essa vulnerabilidade utilizando do varios métodos, boas praticas e até tecnologias que nativamente atuam em oposição aos possiveis ataques.
+
+<div align ="center">
+
+
+|                Método                	|             Descrição            	|
+|:------------------------------------:	|:--------------------------------:	|
+|             HTML Encoding            	|       &lt, &gt, &amp, &quot      	|
+|     Template Engine Auto-escaping    	|        React, Angular, Vue       	|
+| Não confiar em entradas dos Usuários 	|            Fundamental           	|
+|         Content-Type adequado        	| defult-src, script-src, base-url 	|
+
+<br><br>
+</div>
+
+
+<div align="center">
   <h2>Laboratório 1</h2>
 </div>
 <div align="center">
