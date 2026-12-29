@@ -183,3 +183,65 @@ Comprovada a vulnerabilidade, vamos testar um payload mas complexo. Neste exempl
 	<img src="./lab01/imagens/resultado_payload_phishing2.png" height=500 width=400>
 	<br><br>
 </div>
+
+
+<div align="center">
+	<h2>Mitigação 1 - Lab 01</h2>
+</div>
+
+Para esse laboratório, utilizaremos o método de mitigação de HTML Encode. Este método implica em substituir caracteres especiais (principalmente as utilizadas para gerar payloads), por entidades HTML, antes de processar e renderizar na tela.
+
+> Entidades HTML são como pontos de substituição no código, onde ele aparecer, será interpretado pelo navegador e renderizado como seu "valor" atribuido.
+
+
+<div align="center">
+<br>
+
+
+| Entidade | Atribuição |
+|:--------:|:----------:|
+|     &    |    &amp    |
+|     "    |    &quot   |
+|     '    |    &apos   |
+|     <    |     &lt    |
+|     >    |     &gt    |
+
+***Baseado na função "htmlspecialchars()" do PHP***
+
+
+<br>
+</div>
+
+
+No código da página, foi adicionado uma função JS que realiza a subitituição desses caracteres, baseado na função original do PHP "htmlspecialchars".
+
+```javascript
+function htmlSpecialChars(input) {
+	return input
+		.replace(/\&/g, "\&amp")
+		.replace(/\"/g, "\&quot")
+		.replace(/\'/g, "\&apos")
+		.replace(/\</g, "\&lt")
+		.replace(/\>/g, "\&gt");
+}
+				
+var secundario = document.createElement("div");
+	secundario.classList.add("formulario");
+
+	secundario.innerHTML = `
+		<h2>Seja bem vindo!</h2>
+		<p>Voce esta logado como usuario:</p>
+		<p>${htmlSpecialChars(document.querySelector("#_user").value)}</p>
+		`;
+
+	principal.appendChild(secundario);
+```
+
+<div align="center">
+	<br>
+	<img src="./lab01/imagens/resultado1_mitigação1.png" height=500 width=400>
+	<br><br>
+</div>
+
+
+Observando a imagem, pode perceber que o payload simples para teste, não surtiu qualquer tipo de efeito na página, indicando que a função incrementada entrou em vigor, subtistituindo os caracteres especiais, por suas respectivas entidades
