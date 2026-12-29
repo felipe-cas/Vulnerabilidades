@@ -245,3 +245,48 @@ var secundario = document.createElement("div");
 
 
 Observando a imagem, pode perceber que o payload simples para teste, não surtiu qualquer tipo de efeito na página, indicando que a função incrementada entrou em vigor, subtistituindo os caracteres especiais, por suas respectivas entidades
+
+
+
+<div align="center">
+	<h2>Mitigação 2 - Lab 01</h2>
+</div>
+
+
+Um segundo método de mitigação, ja "nativo" do HTML, é também considerado uma boa prática para se utilizar durante a criação da página. Vamos utilizar a função **innerText** no lugar de **innerHTML** no momento de incrementar a entrada de volta á página.
+
+O **innerText** funciona de maneira a não interpretar qualquer dado que receber, em especial, nossa entrada de usuário da página, e transformá-la em uma string pura, antes de efetivamente incrementar á página.
+
+Essa função por si só ja ibine qualquer vulnerabilidade de HTML Injection que o atacante possa explorar.
+
+```javascript
+formulario.style.display = "none";
+
+var secundario = document.createElement("div");
+secundario.classList.add("formulario");
+
+var titulo = document.createElement("h2");
+titulo.innerText = "Seja bem vindo!";
+
+var mensagem = document.createElement("p");
+mensagem.innerText = "Você esta logado como usuario:";
+
+var usuario = document.createElement("p");
+usuario.innerText = document.querySelector("#_user").value;
+
+secundario.append(titulo, mensagem, usuario);
+
+principal.appendChild(secundario);
+```
+
+
+<div align="center">
+	<br>
+	<img src="./lab01/imagens/resultado1_mitigação1.png" height=500 width=400>
+	<br><br>
+
+
+***Pode notar que obtivemos o mesmo resultado, e a vulnerabilidade foi mitigada.***
+
+
+</div>
