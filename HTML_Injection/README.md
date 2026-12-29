@@ -288,5 +288,73 @@ principal.appendChild(secundario);
 
 ***Pode notar que obtivemos o mesmo resultado, e a vulnerabilidade foi mitigada.***
 
+<br><br>
+</div>
+
+<div align="center">
+  <h2>Laboratório 2</h2>
+</div>
+
+
+Para o segundo laboratório, temos a mesma aplicação, porém utiliza do PHP para tratar os dados.
+
+```php
+<div class="divPrincipal" id="_logado">
+	<h2>Seja bem vindo!</h2>
+	<div class="formulario">
+		<p>Voce esta logado como usuario:</p>
+		<p><?=$_GET["user"] ?? ""?></p>
+		<button type="button" id="_btnSair">Sair</button>
+	</div>
+</div>
+```
+
+
+<div align="center">
+	<br>
+	<img src="./lab01/imagens/resultado_payload1.png" height=500 width=400>
+	<br><br>
+
+
+***Por ser a mesma aplicação, já pulei para a parte de teste do payload***
+
+
+</div>
+
+
+Analisando o código, podemos notar que a vulnerabilidade surgi no momento em que capturamos a entrada do usuário e adicionamos diretamente a página, sem qualquer tipo de validação!
+```php
+<p><?=$_GET["user"] ?? ""?></p>
+```
+
+
+<div align="center">
+	<br>
+	<h2>Mitigação Lab 02</h2>
+</div>
+
+
+Para esse laboratório, também utilizaremos do método de HTML Encode, porém, de forma nativa do PHP. Observe a simplicidade da incrementação.
+
+```php
+<div class="divPrincipal" id="_logado">
+	<h2>Seja bem vindo!</h2>
+	<div class="formulario">
+		<p>Voce esta logado como usuario:</p>
+		<p><?=htmlspecialchars($_GET["user"] ?? "")?></p>
+		<button type="button" id="_btnSair">Sair</button>
+	</div>
+</div>
+```
+
+
+<div align="center">
+	<br>
+	<img src="./lab01/imagens/resultado1_mitigação1.png" height=500 width=400>
+	<br><br>
+
+
+***Apenas adicionamos a função, e a mesma se encarga da substituição***
+
 
 </div>
