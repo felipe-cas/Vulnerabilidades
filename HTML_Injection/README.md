@@ -358,3 +358,14 @@ Para esse laboratório, também utilizaremos do método de HTML Encode, porém, 
 
 
 </div>
+<br><br>
+
+<div align="center">
+	<h2>Referências</h2>
+	<br>
+</div>
+
+
+- [BibliaDoPentestBR](https://github.com/morteerror404/BibliaDoPentestBR/blob/main/1%20-%20TECNICAS/WEB/2%20-%20Front-End/Manipulacao/HTML%20Injection.md)
+- [PHP htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php)
+- [HTML Injection Medium](https://medium.com/@anshkamra00/html-injection-explained-941c7412f488)
